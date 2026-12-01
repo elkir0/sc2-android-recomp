@@ -2,7 +2,7 @@
 # capture-ab.sh — CAPTURE A/B chiffrée au banc Mac (V2.2, 22/10 ; réutilisable par V2.1 et V2.3) : mêmes captures d'une
 # mission sous deux réglages, runs entrelacés A1 B1 A2 B2…, AE par capture sur la zone d'un run de diagnostic.
 #   scripts/capture-ab.sh <binaire> <sortie> <carte> <scénario> <captures> [n] -- <étiqA>:<VAR=val,…> <étiqB>:<VAR=val,…> [<étiqD>:<VAR=val,…>]
-#   ex. scripts/capture-ab.sh $BIN ~/dev/sc2-bancs/20261022/instanciation/ab THanson03A scripts/entrees/inst-ab.txt \
+#   ex. scripts/capture-ab.sh $BIN ~/dev/sc2/sc2-bancs/20261022/instanciation/ab THanson03A scripts/entrees/inst-ab.txt \
 #         3600:f3600,4200:f4200 2 -- A:SC2_INSTANCES=0 B:SC2_INSTANCES=1 D:SC2_INSTANCES_DIAG=1
 #   <captures>  « scenario » (23/10) : les actions CAPTURE:<nom> du scénario (V1.1, format 2 : instants de jeu fixes,
 #               ex. scripts/entrees/inst-ab-pret.txt, QUAND:PRET puis +30:CAPTURE:pret30), SC2_CAPTURE_TEST non posé ;

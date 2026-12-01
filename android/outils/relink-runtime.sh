@@ -14,7 +14,7 @@ for d in vulkan vk_video; do [ -e "$B/vk-entetes/$d" ] || ln -s "/usr/include/$d
 SRC=(src/main.c runtime/image_base.c runtime/sc2_runtime.c runtime/sc2_iat.c runtime/sc2_mpq.c runtime/sc2_iat_p4.c
      runtime/sc2_d3d9.c runtime/sc2_d3d9v.c runtime/sc2_audio_fmod.c runtime/sc2_audio_mix.c runtime/sc2_audio_stb_vorbis.c
      runtime/sc2_audio_mpq.c runtime/sc2_audio_sortie.c runtime/sc2_audio_sortie_compteur.c runtime/sc2_input_sim.c)
-INC=(-I"$R/src" -I"$R/runtime" -I"$R/src/lifted" -I"$B/vk-entetes" -I"$R/src/shaders" -I"$HOME/tools/StormLib/src")
+INC=(-I"$R/src" -I"$R/runtime" -I"$R/src/lifted" -I"$B/vk-entetes" -I"$R/src/shaders" -I"$HOME/dev/sc2/StormLib/src")
 ulimit -v 8000000
 export CCFLAGS="-D__STORMLIB_NO_STATIC_LINK__ ${INC[*]} -fno-pie -std=gnu17 -w"
 for s in "${SRC[@]}"; do

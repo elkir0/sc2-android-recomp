@@ -24,7 +24,7 @@ for f in "$R/src/lifted/recomp_sc2_list.h" "$R/src/shaders/sc2_shaders_spv.h"; d
   [ -f "$f" ] || { echo "manque $f (généré, hors git)"; exit 1; }
 done
 CC=aarch64-linux-gnu-gcc
-INC=(-I"$J" -I"$R/src" -I"$R/runtime" -I"$R/src/lifted" -I"$R/src/shaders" -I"$B/vk-entetes" -I"$HOME/tools/StormLib/src")
+INC=(-I"$J" -I"$R/src" -I"$R/runtime" -I"$R/src/lifted" -I"$R/src/shaders" -I"$B/vk-entetes" -I"$HOME/dev/sc2/StormLib/src")
 BASE=(-fsigned-char -fPIE -std=gnu17 -D__STORMLIB_NO_STATIC_LINK__ -w "${INC[@]}")
 RT=(src/main.c runtime/image_base.c runtime/sc2_runtime.c runtime/sc2_iat.c runtime/sc2_mpq.c runtime/sc2_iat_p4.c
     runtime/sc2_d3d9.c runtime/sc2_d3d9v.c runtime/win32_compat.c runtime/stubs_sc2.c runtime/sc2_input_sim.c

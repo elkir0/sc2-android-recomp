@@ -4,7 +4,7 @@
 // rc 0 : octets extraits = taille du catalogue MPQ ; sinon rc 1 et aucune sortie (fichier partiel supprimé).
 // Construction (binaire HORS git, dans tools/ — à refaire après toute modification de ce source :
 // le défaut du dernier bloc partiel a survécu une journée dans un tools/mpqget jamais recompilé) :
-//   g++ -O2 -Wall -o tools/mpqget mpqget.cpp -I ~/tools/StormLib/src -L ~/tools/StormLib/build -lstorm -ltomcrypt -ltommath -lz -lbz2
+//   g++ -O2 -Wall -o tools/mpqget mpqget.cpp -I ~/dev/sc2/StormLib/src -L ~/dev/sc2/StormLib/build -lstorm -ltomcrypt -ltommath -lz -lbz2
 #include <cstdio>
 #include <cstring>
 #include "StormLib.h"

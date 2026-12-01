@@ -6,7 +6,7 @@
 #                 ou deux fichiers
 #   --zone        zone nommée x,y,largeur,hauteur, en pixels de A ; appliquée après rééchantillonnage de B
 #   --fuzz        tolérance de couleur de l'AE (défaut 6 %)
-#   --sortie      dossier des différences (défaut ~/dev/sc2-bancs/<aaaammjj>/comparer-<hhmmss> : images du jeu,
+#   --sortie      dossier des différences (défaut ~/dev/sc2/sc2-bancs/<aaaammjj>/comparer-<hhmmss> : images du jeu,
 #                 JAMAIS dans git) : diff/<nom>.png (pixels différents en rouge), planche.png (A | B | différence,
 #                 8 premières paires, 480 px), comparaison.tsv
 #   --max-ae N    code 1 si une paire dépasse N pixels différents ; --min-ae N : code 1 si une paire en a moins de N
@@ -69,7 +69,7 @@ else
     echo "comparer : deux dossiers ou deux fichiers attendus ($A, $B)" >&2; exit 2
 fi
 [ ${#PAIRES[@]} -gt 0 ] || { echo "comparer : aucune image appariée entre $A et $B" >&2; exit 2; }
-S=${SORTIE:-$HOME/dev/sc2-bancs/$(date +%Y%m%d)/comparer-$(date +%H%M%S)}
+S=${SORTIE:-$HOME/dev/sc2/sc2-bancs/$(date +%Y%m%d)/comparer-$(date +%H%M%S)}
 mkdir -p "$S/diff" && S=$(cd "$S" && pwd) || exit 2
 T=$(mktemp -d "$S/.comparer-tmp.XXXXXX") || exit 2   # à soi : un tmp/ déjà présent dans --sortie n'est jamais touché
 trap 'rm -rf -- "${T:?}"' EXIT

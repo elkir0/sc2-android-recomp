@@ -1,5 +1,5 @@
 #!/bin/bash
-# cache-lift.sh — V0.3 (22/10) : lift précompilé partagé entre worktrees, ~/dev/sc2-lift-cache/<plateforme>-<empreinte>/
+# cache-lift.sh — V0.3 (22/10) : lift précompilé partagé entre worktrees, ~/dev/sc2/sc2-lift-cache/<plateforme>-<empreinte>/
 # (libsc2_lifted.a + manifeste.txt lisible). Le lift transformé (cmake/passes_lift.cmake) se compile UNE fois par
 # empreinte ; les worktrees se lient contre l'archive (-DSC2_LIFTED_PREBUILT=…, cmake/lift_objets.cmake).
 #   scripts/cache-lift.sh empreinte  <mac|android> [-D…]   nom de l'entrée pour CE dépôt et ces options
@@ -16,11 +16,11 @@
 # (environnement CFLAGS/CPATH/SDKROOT/MACOSX_DEPLOYMENT_TARGET retiré), ninja -j${JOBS:-8} (8 au plus) de la seule
 # cible sc2_lifted, contrôle des options dans CMakeCache.txt et des dépendances RÉELLES de chaque objet (ninja -t deps :
 # tout en-tête hors empreinte → refus), puis entrée posée par mv atomique et relue par la garde. Mac : ≈ 6 min en -O2.
-# SC2_LIFT_CACHE : autre racine (défaut ~/dev/sc2-lift-cache).
+# SC2_LIFT_CACHE : autre racine (défaut ~/dev/sc2/sc2-lift-cache).
 set -uo pipefail
 DEPOT="$(cd "$(dirname "$0")/.." && pwd)"
 GARDE="$DEPOT/scripts/garde-lift.sh"
-RAC="${SC2_LIFT_CACHE:-$HOME/dev/sc2-lift-cache}"
+RAC="${SC2_LIFT_CACHE:-$HOME/dev/sc2/sc2-lift-cache}"
 H="$(command -v sha256sum >/dev/null && echo sha256sum || echo 'shasum -a 256')"
 log() { echo "cache-lift : $*" >&2; }
 meurt() { echo "cache-lift : $* — arrêt." >&2; exit 1; }

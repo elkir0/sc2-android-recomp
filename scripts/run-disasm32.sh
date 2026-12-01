@@ -8,7 +8,7 @@ LOG="$DEPOT/extraction/pcrecomp/disasm32.log"
 {
 echo "=== $(date -Is) disasm32 sur SC2.exe ==="
 free -h | head -2
-cd ~/tools/pcrecomp
+cd ~/dev/sc2/pcrecomp
 time "$DEPOT/.venv/bin/python" tools/disasm/disasm32.py \
   "$DEPOT/extraction/moteur/Win32/Base15405/SC2.exe" \
   --min-size 64 --output "$DEPOT/extraction/pcrecomp/SC2-catalogue-disasm32.json"

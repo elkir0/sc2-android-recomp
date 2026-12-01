@@ -14,7 +14,7 @@
  *     d'instance unique de 00802610).
  *
  * Ce ne sont PAS des shims à ABI stdcall (le style A32/RET de
- * ~/tools/pcrecomp/runtime/win32hle) : ce sont les sémantiques, en C natif.
+ * ~/dev/sc2/pcrecomp/runtime/win32hle) : ce sont les sémantiques, en C natif.
  * Le shim qui lira les arguments dans le modèle CPU-struct (cpu.h) les
  * appellera ; les valeurs qui doivent tenir dans un registre 32 bits invité
  * (HANDLE, piles de fibres) sont donc choisies < 4 Go (voir plus bas).

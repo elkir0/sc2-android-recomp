@@ -12,7 +12,7 @@ sous qemu-aarch64 — et comparée à Unicorn (mot de contrôle x87 de Windows, 
   * OF des décalages de compte 1 (shl/shr/sar/shld/shrd) et compte cl = 1.
 """
 import math, os, struct, subprocess, sys, tempfile
-sys.path.insert(0, os.path.expanduser("~/tools/pcrecomp/tools/lift"))
+sys.path.insert(0, os.path.expanduser("~/dev/sc2/pcrecomp/tools/lift"))
 if os.environ.get("PCRECOMP_FPU_CW") != "1":
     print("PCRECOMP_FPU_CW absent : formes x87 d'AVANT la passe 7k (mesure du « avant »)")
 import lift32_cpu as L

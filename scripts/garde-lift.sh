@@ -4,7 +4,7 @@
 #   scripts/garde-lift.sh sources <dossier src/lifted>     avant la compilation
 #   scripts/garde-lift.sh lib <libSC2Partout.so> [llvm-nm]  après (la .so réellement emballée)
 #   scripts/garde-lift.sh empreinte <dossier src/lifted>   empreinte de la clôture (recomp-sc2/lift-empreinte.txt)
-# V0.3 (22/10), cache du lift précompilé (~/dev/sc2-lift-cache, scripts/cache-lift.sh), Mac ET Android :
+# V0.3 (22/10), cache du lift précompilé (~/dev/sc2/sc2-lift-cache, scripts/cache-lift.sh), Mac ET Android :
 #   scripts/garde-lift.sh composantes <mac|android> [-D…]  composantes de l'empreinte d'une entrée, pour CE dépôt
 #   scripts/garde-lift.sh cache <entrée> [mac|android]     refus nommé d'une entrée incomplète, périmée ou altérée
 #                                                          (appelée par cmake/lift_objets.cmake à chaque configuration)
@@ -36,7 +36,7 @@ REF="$(cd "$(dirname "$0")/.." && pwd)/recomp-sc2/lift-empreinte.txt"   # versio
 DEPOT="$(cd "$(dirname "$0")/.." && pwd)"
 H="$(command -v sha256sum >/dev/null && echo sha256sum || echo 'shasum -a 256')"
 
-# ---- V0.3 (22/10) : cache du lift précompilé, ~/dev/sc2-lift-cache/<plateforme>-<empreinte>/ (scripts/cache-lift.sh) ----
+# ---- V0.3 (22/10) : cache du lift précompilé, ~/dev/sc2/sc2-lift-cache/<plateforme>-<empreinte>/ (scripts/cache-lift.sh) ----
 # composantes <mac|android> [-DNOM=VAL…] : lignes « clé = valeur », triées, de TOUT ce qui change les objets du lift
 # transformé. Entrées : les -D (options CMake du lift et chemins d'outils), défauts = banc Mac de référence ; sources lues
 # dans CE dépôt ($DEPOT). Clés :
@@ -51,7 +51,7 @@ H="$(command -v sha256sum >/dev/null && echo sha256sum || echo 'shasum -a 256')"
 # Les 133 recomp_*.c n'incluent que cpu.h et sc2_lifted.h (grep du 22/10) : un seul -M suffit ; cache-lift.sh vérifie en
 # plus, à la construction, que les dépendances RÉELLES de chaque objet (ninja -t deps) sont toutes dans l'empreinte.
 # Empreinte d'une entrée : 16 premiers hex du sha256 de ces lignes ; nom du dossier : <plateforme>-<empreinte>.
-CACHE_RACINE="${SC2_LIFT_CACHE:-$HOME/dev/sc2-lift-cache}"
+CACHE_RACINE="${SC2_LIFT_CACHE:-$HOME/dev/sc2/sc2-lift-cache}"
 OPT_REF="-O2;-fno-strict-aliasing;-fwrapv;-g0;-fno-stack-protector"
 interrupteur() { case "$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]')" in ON|1|TRUE|YES|Y) echo ON ;; OFF|0|FALSE|NO|N) echo OFF ;; *) return 1 ;; esac; }
 drapeaux_type() { case "$1" in Release) echo "-O3 -DNDEBUG" ;; Debug) echo "-g" ;; RelWithDebInfo) echo "-O2 -g -DNDEBUG" ;; MinSizeRel) echo "-Os -DNDEBUG" ;; '') echo "" ;; *) return 1 ;; esac; }

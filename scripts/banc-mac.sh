@@ -6,7 +6,7 @@
 # Données du jeu (hors git) : SC2_EXTRACTION, défaut <clone principal>/extraction (copie du serveur Linux, 19/10).
 # Build : cmake -S recomp-sc2 -B recomp-sc2/build-mac-O2 -G Ninja -DCMAKE_BUILD_TYPE=Release \
 #           "-DSC2_LIFTED_OPT=-O2;-fno-strict-aliasing;-fwrapv;-g0;-fno-stack-protector" ; ninja -C … recomp-sc2
-# Prérequis : brew install vulkan-headers molten-vk (épinglé), ~/tools/StormLib, ~/tools/theora (sources),
+# Prérequis : brew install vulkan-headers molten-vk (épinglé), ~/dev/sc2/StormLib, ~/tools/theora (sources),
 #             recomp-sc2/src/lifted et src/shaders/sc2_shaders_spv.h (générés, hors git ; sans la table SPIR-V, le
 #             runtime compile sans shaders : écran noir).
 # V0.1 (22/10, scripts/lib-banc.sh) : garde-disque (SC2_DISQUE_MIN_GO + 1 Gio), verrou ~/.sc2-verrous/banc,

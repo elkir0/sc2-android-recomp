@@ -22,7 +22,7 @@
 # Dépouillement : scripts/nonreg.py ab — équivalent Mac de fold-ab.py (qui lit les [FPS] du logcat, absentes du
 #   run.log Mac) : images/s de chaque run (frames/durée et médiane des fenêtres de 5 s), écart B/A par paire, médiane
 #   des écarts, écart des médianes, triplets A_i B_i A_i+1 (dérive thermique compensée).
-# Sortie : BANC_AB_SORTIE (défaut ~/dev/sc2-bancs/<aaaammjj>/banc-ab-<hhmmss>) : A1/ B1/ A2/ … (run.log, resume.txt,
+# Sortie : BANC_AB_SORTIE (défaut ~/dev/sc2/sc2-bancs/<aaaammjj>/banc-ab-<hhmmss>) : A1/ B1/ A2/ … (run.log, resume.txt,
 #   empreintes.txt, vignettes 640 px), scenario.txt, ab.txt, banc-ab.json, banc-ab.md (imprimé).
 # Verrou banc tenu pendant TOUTE la série (lib-banc.sh) : aucune autre mesure ne s'intercale entre deux runs.
 #   Garde-disque : SC2_DISQUE_MIN_GO + 2 Gio en tête et avant chaque run. Garde-fou : kill après BANC_AB_FIN + 120 s.
@@ -52,7 +52,7 @@ for a in "$1" "$2"; do
     ETIQ+=("$e"); BINS+=("$(cd "$(dirname "$b")" && pwd)/$(basename "$b")")
 done
 [ "${ETIQ[0]}" != "${ETIQ[1]}" ] || { echo "banc-ab : deux étiquettes distinctes attendues" >&2; exit 2; }
-S=${BANC_AB_SORTIE:-$HOME/dev/sc2-bancs/$(date +%Y%m%d)/banc-ab-$(date +%H%M%S)}
+S=${BANC_AB_SORTIE:-$HOME/dev/sc2/sc2-bancs/$(date +%Y%m%d)/banc-ab-$(date +%H%M%S)}
 . "$R/scripts/lib-banc.sh"
 banc_garde_disque "$S" 2 || exit 3
 banc_verrou "$0" "${ORIG[@]}"

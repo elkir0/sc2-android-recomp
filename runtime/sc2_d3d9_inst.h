@@ -1,7 +1,7 @@
 /* sc2_d3d9_inst.h — V2.2 (22/10) : instanciation D3D9 (SetStreamSourceFreq) → plan Vulkan. Fonctions PURES : ni
  * mémoire invitée, ni Vulkan. Utilisées par dessin_reel (sc2_d3d9.c) ; tests/test_instanciation.c les juge contre une
  * implémentation de référence de la lecture des sommets D3D9 (200 000 cas tirés, scripts/injecter-bugs-v22.sh pour
- * les mutants). Conception : ~/dev/sc2-bancs/20261022/conception/v2-2-instanciation.md §1.6 et §2.1.
+ * les mutants). Conception : ~/dev/sc2/sc2-bancs/20261022/conception/v2-2-instanciation.md §1.6 et §2.1.
  *
  * Sémantique retenue (DXVK, Wine et la règle Vulkan concordent) :
  *   - flux en fréquence 0, 1 ou INDEXEDDATA | N : élément BaseVertexIndex + index (par sommet, comme avant) ;

@@ -1,6 +1,6 @@
 /* mpq-liste.c — liste le contenu d'archives MPQ (passe 7y) : « taille<TAB>archive<TAB>nom interne » par fichier,
  * d'après la (listfile) de l'archive (StormLib). Outil générique, aucune constante du jeu.
- *   cc -O2 -I ~/tools/StormLib/src android/outils/mpq-liste.c <libstorm.a> -lz -lbz2 -lstdc++ -o /tmp/mpq-liste
+ *   cc -O2 -I ~/dev/sc2/StormLib/src android/outils/mpq-liste.c <libstorm.a> -lz -lbz2 -lstdc++ -o /tmp/mpq-liste
  *   /tmp/mpq-liste <archive> [<archive> …] */
 #include <StormLib.h>
 #include <stdio.h>

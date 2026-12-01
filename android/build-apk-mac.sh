@@ -52,7 +52,7 @@ GARDE="$RACINE/scripts/garde-lift.sh"
 BANC=0; rc_garde=0; "$GARDE" sources "$RECOMP/src/lifted" || rc_garde=$?
 case $rc_garde in 0) ;; 2) BANC=1 ;; *) echo "→ resynchroniser recomp-sc2/src/lifted depuis le canon (serveur Linux) avant de construire"; exit 1 ;; esac
 
-# V0.3 : lift précompilé du cache Android partagé (scripts/cache-lift.sh, ~/dev/sc2-lift-cache/android-<empreinte>/) :
+# V0.3 : lift précompilé du cache Android partagé (scripts/cache-lift.sh, ~/dev/sc2/sc2-lift-cache/android-<empreinte>/) :
 # compilé UNE fois par empreinte (lift, en-têtes, passes, options ci-dessous, NDK), sous le verrou build-lift, puis lié
 # ici ; l'édition de liens de la .so prend un jeton du verrou edl (recomp-sc2/cmake/verrous.cmake). SC2_APK_SANS_CACHE=1 :
 # lift compilé dans $BUILD, comme avant, sous le verrou build-lift.

@@ -1,5 +1,5 @@
 /* mpq-extraire-8a.c — extrait des fichiers nommés d'une archive MPQ vers un dossier (passe 8a, StormLib).
- *   cc -O2 -I ~/tools/StormLib/src android/outils/mpq-extraire-8a.c ~/tools/StormLib/build/libstorm.a \
+ *   cc -O2 -I ~/dev/sc2/StormLib/src android/outils/mpq-extraire-8a.c ~/dev/sc2/StormLib/build/libstorm.a \
  *      -ltomcrypt -ltommath -lz -lbz2 -lstdc++ -o /tmp/mpq-extraire
  *   /tmp/mpq-extraire <archive> <dossier> <nom interne> [<nom interne> …]
  * Chaque fichier est écrit sous <dossier>/<dernier composant du nom> (les « \ » deviennent « _ » si deux noms

@@ -225,7 +225,7 @@ void sc2_mpq_ouvert(uint32_t fh, const char *hote, const char *win)
     if (k < 4 || memcmp(sig, "MPQ", 3) || (sig[3] != 0x1A && sig[3] != 0x1B)) return;
     if (sig[3] == 0x1A && alias_actif()) alias_ouvert(fh, hote, win);    /* 24/10 : avant toute lecture du moteur */
     if (!niveau()) return;
-    /* L3 (24/10) : StormLib (OpenArchiveFromStream, ~/tools/StormLib src/SFileOpenArchive.cpp:343) boucle SANS FIN
+    /* L3 (24/10) : StormLib (OpenArchiveFromStream, ~/dev/sc2/StormLib src/SFileOpenArchive.cpp:343) boucle SANS FIN
      * quand l'en-tête MPQ que désignent les données utilisateur (« MPQ\x1B », dwHeaderOffs en +8) n'a pas 0xD0 octets
      * devant lui avant la fin du fichier : la lecture échoue, le break ne sort que de la boucle interne et la recherche
      * reprend à l'offset 0. Cas réel : les sauvegardes ratées de 1 181 o (0x400 + MPQ de 157 o) — le dialogue « Save »
